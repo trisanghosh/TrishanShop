@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details - TrisanShop</title>
+  <link rel="stylesheet" href="item_buy.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body>
+  <div class="container">
+    <div class="image-section">
+      <img id="product-image" src="https://via.placeholder.com/400x300?text=Poneer+Milk+Doi" alt="Poneer Milk Doi" />
+    </div>
+    <div class="info-section">
+      <h1 id="product-name">Poneer Milk Doi</h1>
+      <div class="price" id="product-price">₹200</div>
+      <p class="desc" id="product-description">
+        A rich and creamy sweet made from fresh paneer and milk, offering a traditional taste. A perfect dessert for any occasion.
+      </p>
+
+      <div class="delivery">
+        <span id="delivery-time">Delivery in <strong>30 to 40 minutes</strong></span>
+        <div class="free-delivery">Free Express Delivery</div>
+      </div>
+
+      <div class="action-buttons">
+        <button class="btn add-to-cart">
+          <i class="fas fa-shopping-cart"></i> Add to Cart
+        </button>
+        <a href="oder.html" id="buy-now-link" data-product-name="Poneer Milk Doi">
+          <button class="btn buy-now">
+            <i class="fas fa-bolt"></i> Buy Now
+          </button>
+        </a>
+      </div>
+
+      <a href="index.html" class="back">← Back to Home</a>
+    </div>
+
+    <ul class="details">
+      <li><span class="label">Brand:</span> TrisanShop</li>
+      <li><span class="label">Seller:</span> Trisan Retailers</li>
+      <li><span class="label">Delivery:</span> 30 to 40 minutes</li>
+      <li><span class="label">Availability:</span> In Stock</li>
+      <li><span class="label">Category:</span> Sweet</li>
+      <li><span class="label">SKU:</span> PMD-101</li>
+      <li><span class="label">Rating:</span> ⭐⭐⭐⭐☆ (4.5/5)</li>
+    </ul>
+  </div>
+
+  <script src="buy_system.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const buyNowLink = document.getElementById('buy-now-link');
+
+      // Check if the link exists and has the data attribute
+      if (buyNowLink && buyNowLink.dataset.productName) {
+        const productName = buyNowLink.dataset.productName;
+        const encodedProductName = encodeURIComponent(productName);
+        
+        // Update the href dynamically with the product name
+        buyNowLink.href = `oder.html?name=${encodedProductName}`;
+      }
+    });
+  </script>
+</body>
+
+</html>
